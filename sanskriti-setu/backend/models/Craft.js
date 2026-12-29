@@ -1,0 +1,25 @@
+const mongoose = require('mongoose');
+
+const craftSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    category: { type: String, enum: ['Handicrafts', 'Museums', 'Artisans'], required: true },
+    location: { type: String, required: true },
+    state: { type: String },
+    rating: { type: Number, default: 4.5 },
+    reviewCount: { type: Number, default: 0 },
+    reviews: [{
+      author: { type: String, trim: true },
+      rating: { type: Number, min: 1, max: 5 },
+      comment: { type: String, trim: true, maxlength: 1000 },
+      createdAt: { type: Date, default: Date.now },
+    }],
+    imageUrl: { type: String, default: '' },
+    imageUrls: [{ type: String }],
+    videoUrls: [{ type: String }],
+    description: { type: String, default: '' },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model('Craft', craftSchema);
